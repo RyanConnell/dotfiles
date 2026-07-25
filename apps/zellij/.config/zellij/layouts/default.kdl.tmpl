@@ -4,11 +4,15 @@ layout {
             hide_frame_for_single_pane "false"
 
             format_left  "{mode} (#[fg=#89B4FA,bg=#181825,bold]{session}#[bg=#181825]) {tabs}"
-            {{ if .Globals.is_work -}}
-            format_right "{command_ai_usage}#[fg=#424554,bg=#181825]::{command_kubectl_ctx}#[fg=#424554,bg=#181825]::{datetime}"
-            {{ else -}}
-            format_right "{command_kubectl_ctx}#[fg=#424554,bg=#181825]::{datetime}"
-            {{ end -}}
+
+            {{- $right := "" -}}
+            {{- if .Globals.is_work -}}
+                {{- $right = print $right "{command_ai_usage}" "#[fg=#424554,bg=#181825]::" -}}
+            {{- end -}}
+            {{- $right = print $right "#[fg=#9399B2,bg=#181825] " $.Environment " #[fg=#424554,bg=#181825]::" -}}
+            {{- $right = print $right "{command_kubectl_ctx}" "#[fg=#424554,bg=#181825]::" -}}
+            {{- $right = print $right "{datetime}" }}
+            format_right "{{ $right }}"
 
             format_space "X#[bg=#181825]"
 
