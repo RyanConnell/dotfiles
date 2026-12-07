@@ -12,6 +12,7 @@ globals:
     "qwen3.5:35b": { name: "Qwen 3.5 35B", ctx: 32768, max_output: 4096 }
     "qwen3.6:27b-q4_K_M": { name: "Qwen 3.6 27B Q4_K_M", ctx: 131072, max_output: 4096 }
     "qwen3.6:35b-q4_K_M": { name: "Qwen 3.6 35B Q4_K_M", ctx: 32768, max_output: 4096 }
+    "qwen4:35b-a3b-q4_K_M": { name: "Qwen 4 35B A3B Q4_K_M", ctx: 65536, max_output: 4096 }
 
 apps:
   antigravity:

@@ -41,6 +41,7 @@ maybe_install_model() {
 echo "Pulling local LLM models (this may take a while)..."
 maybe_install_model gemma4:26b
 maybe_install_model qwen3.6:27b-q4_K_M
+maybe_install_model qwen4:35b-a3b-q4_K_M
 
 
 # ----- Model Customisation -----
@@ -68,5 +69,18 @@ PARAMETER num_ctx 131072
 PARAMETER num_predict 4096
 EOF
     ollama create qwen3.6:27b-q4_K_M -f "$TEMP_DIR/Modelfile"
+    rm -rf "$TEMP_DIR"
+fi
+
+# Customise qwen4:35b-a3b-q4_K_M with a 64k context window and 4k predict limit
+if ! ollama show --modelfile qwen4:35b-a3b-q4_K_M 2>/dev/null | grep -q "num_ctx 65536"; then
+    echo "Creating qwen4:35b-a3b-q4_K_M custom model with 64k context window in Ollama..."
+    TEMP_DIR=$(mktemp -d)
+    cat <<EOF > "$TEMP_DIR/Modelfile"
+FROM qwen4:35b-a3b-q4_K_M
+PARAMETER num_ctx 65536
+PARAMETER num_predict 4096
+EOF
+    ollama create qwen4:35b-a3b-q4_K_M -f "$TEMP_DIR/Modelfile"
     rm -rf "$TEMP_DIR"
 fi
