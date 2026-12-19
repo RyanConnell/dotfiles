@@ -22,6 +22,12 @@
             "context": {{ $model.ctx }},
             "output": {{ $model.max_output }}
           }
+          {{- if $model.vision }}
+          ,
+          "modalities": {
+            "input": ["text", "image"]
+          }
+          {{- end }}
         }
         {{- $first = false }}
       {{- end }}

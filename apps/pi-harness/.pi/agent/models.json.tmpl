@@ -16,6 +16,9 @@
         {
             "id": "{{ $id }}",
             "name": "{{ $model.name }}",
+            {{- if $model.vision }}
+            "input": ["text", "image"],
+            {{- end }}
             "contextWindow": {{ $model.ctx }},
             "maxTokens": {{ $model.max_output }}
         }
