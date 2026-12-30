@@ -13,10 +13,21 @@ if [ -f "$SERVICE_FILE" ]; then
 fi
 
 if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
-    echo "Reloading systemd user daemon and restarting llama-server..."
     systemctl --user daemon-reload
     systemctl --user enable llama-server.service
-    systemctl --user restart llama-server.service
+
+    unit_hash=$(sha256sum "$SERVICE_FILE" | cut -d' ' -f1)
+    state_file="${XDG_STATE_HOME:-$HOME/.local/state}/llama-cpp-unit.sha256"
+    mkdir -p "$(dirname "$state_file")"
+    prev_hash=$(cat "$state_file" 2>/dev/null || true)
+
+    if ! systemctl --user is-active --quiet llama-server.service || [ "$unit_hash" != "$prev_hash" ]; then
+        echo "Unit changed or service not active; restarting llama-server..."
+        systemctl --user restart llama-server.service
+        echo "$unit_hash" > "$state_file"
+    else
+        echo "llama-server unit unchanged and already active; skipping restart."
+    fi
 else
     echo "WARNING: systemd user session not available; skipping service start." >&2
     exit 0
