@@ -5,12 +5,12 @@
     "prune": true
   },
   "provider": {
-    "ollama": {
+    "llama-cpp": {
       "npm": "@ai-sdk/openai",
-      "name": "Ollama (local)",
+      "name": "llama.cpp (local)",
       "options": {
-        "baseURL": "http://localhost:11434/v1",
-        "apiKey": "ollama"
+        "baseURL": "http://127.0.0.1:{{ .Globals.llama_cpp_port }}/v1",
+        "apiKey": "llama-cpp"
       },
       "models": {
       {{- $first := true }}

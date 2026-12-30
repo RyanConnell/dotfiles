@@ -1,0 +1,18 @@
+[Unit]
+Description=llama.cpp Server (Router Mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/llama serve \
+    --host 127.0.0.1 \
+    --port {{ .Globals.llama_cpp_port }} \
+    --models-preset %h/.config/llama-cpp/models.ini \
+    --models-max 1 \
+    --sleep-idle-seconds 600
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
