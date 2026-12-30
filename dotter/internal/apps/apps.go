@@ -213,7 +213,7 @@ func (a *App) DiffFiles(source, target string) (string, error) {
 	if strings.HasSuffix(source, ".tmpl") {
 		// Create a temporary file.
 		pattern := filepath.Base(source) + ".tmp"
-		tmpFile, err := os.CreateTemp(filepath.Dir(target), pattern)
+		tmpFile, err := os.CreateTemp("", pattern)
 		if err != nil {
 			return "", fmt.Errorf("failed to create temporary file: %v", err)
 		}
