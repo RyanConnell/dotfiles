@@ -33,7 +33,7 @@ layout {
             command_ai_usage_interval    "60"
             {{ end -}}
 
-            command_kubectl_ctx_command  "sh -c 'cat ~/.kube/config | yq .current-context'"
+            command_kubectl_ctx_command "sh -c 'cat ~/.kube/config | grep current-context | sed \"s/current-context: //\""
             command_kubectl_ctx_format   "#[fg=#9399B2,bg=#181825] Cluster:{stdout} "
             command_kubectl_ctx_interval "60"
 
