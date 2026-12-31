@@ -34,7 +34,7 @@ func (cmd *Differ) Run() error {
 		return fmt.Errorf("failed to load apps from directory: %w", err)
 	}
 
-	diff, err := fullAppDiff(applications, cmd.Apps, cmd.Output)
+	diff, err := fullAppDiff(applications, cfg, cmd.Apps, cmd.Output)
 	if err != nil {
 		return err
 	}
@@ -48,9 +48,12 @@ func (cmd *Differ) Run() error {
 	return nil
 }
 
-func fullAppDiff(applications []*apps.App, appDir, outputDir string) (string, error) {
+func fullAppDiff(applications []*apps.App, cfg *config.Config, appDir, outputDir string) (string, error) {
 	var combinedDiff string
 	for _, app := range applications {
+		if !cfg.AppConfig(app.Name).Enabled {
+			continue
+		}
 		source := filepath.Join(appDir, app.Name)
 		target := filepath.Join(outputDir, app.Name)
 		diff, err := app.Differences(source, target)

@@ -40,7 +40,7 @@ func (cmd *Installer) Run() error {
 
 	// Do a quick pre-check at the beginning of the run to make sure we aren't overwriting any
 	// newer content from the build directory.
-	diff, err := fullAppDiff(applications, cmd.Apps, cmd.Output)
+	diff, err := fullAppDiff(applications, cfg, cmd.Apps, cmd.Output)
 	if diff != "" {
 		fmt.Printf("Found differences between %q and %q:\n\n%s\n",
 			cmd.Apps, cmd.Output, diff)
