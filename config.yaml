@@ -12,7 +12,10 @@ globals:
     "qwen4-35b-a3b-q4_K_M":
       name: "Qwen 4 35B A3B Q4_K_M"
       hf: "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
-      ctx: 65536
+      # 128k context. KV cache is q8_0 (see models.ini template), so this
+      # adds ~3 GiB VRAM over 64k; fits a 4090 with n-cpu-moe=18.
+      # If the 4090 OOMs on load, raise n-cpu-moe (18 -> ~22-24) first.
+      ctx: 131072
       max_output: 4096
       args:
         n-cpu-moe: 18
